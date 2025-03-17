@@ -8,8 +8,16 @@
 import SwiftUI
 
 struct ShirtListView: View {
+    @StateObject private var shirtsViewModel = ShirtsViewModel()
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            List {
+                ForEach(shirtsViewModel.shirts) { shirt in
+                    Text(shirt.title)
+                }
+            }
+            .navigationTitle("T-Shirts")
+        }
     }
 }
 
