@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct NavigatorView: View {
+    @StateObject private var shirtsViewModel = ShirtsViewModel()
     var body: some View {
         TabView{
             Tab("T-Shirts", systemImage: "tshirt"){
-                ShirtListView()
+                ShirtListView(shirtsViewModel: shirtsViewModel)
             }
             Tab("Einkaufswagen", systemImage: "cart") {
                 CartView()

@@ -22,6 +22,7 @@ struct UserInformation: View {
                 Section("Benutzerdaten") {
                     TextField("Name", text: $userName)
                     TextField("Email", text: $userEmail)
+                        .keyboardType(.emailAddress)
                     TextField("Adresse", text: $userAdress)
                     TextField("Stadt", text: $userCity)
                 }

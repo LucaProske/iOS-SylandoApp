@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 class ShirtsViewModel: ObservableObject {
     @Published var shirts: [Shirt] = [
         .init(title: "Tommy Hilfiger", price: 69.99, size: "M"),

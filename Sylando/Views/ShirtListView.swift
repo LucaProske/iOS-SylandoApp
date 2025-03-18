@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ShirtListView: View {
-    @StateObject private var shirtsViewModel = ShirtsViewModel()
+    @ObservedObject var shirtsViewModel: ShirtsViewModel
     var body: some View {
         NavigationStack {
             List {
@@ -21,6 +21,6 @@ struct ShirtListView: View {
     }
 }
 
-#Preview {
-    ShirtListView()
-}
+//#Preview {
+//    ShirtListView(shirtsViewModel: ShirtsViewModel())
+//}
