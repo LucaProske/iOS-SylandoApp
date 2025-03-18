@@ -34,6 +34,10 @@ struct ShirtAddView: View {
             .navigationTitle("Neues T-Shirt")
         }
     }
+    private func addShirt() {
+        let newShirt = Shirt(title: title, price: price, size: size.rawValue)
+        isPresented.toggle()
+    }
 }
 
 //#Preview {
