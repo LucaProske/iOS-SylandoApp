@@ -11,12 +11,12 @@ struct ShirtAddView: View {
     @State private var title: String = ""
     @State private var size: Size = .m
     @State private var price: Double = 0
-    @ObservedObject var shirtsViewModel: ShirtsViewModel
+    @EnvironmentObject var shirtsViewModel: ShirtsViewModel
+    @Binding var isPresented: Bool
     var body: some View {
         NavigationStack {
             Form {
                 Button("Zitat generieren", systemImage: "quote.bubble"){
-                    
                 }
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
@@ -36,6 +36,6 @@ struct ShirtAddView: View {
     }
 }
 
-#Preview {
-    ShirtAddView(shirtsViewModel: ShirtsViewModel())
-}
+//#Preview {
+//    ShirtAddView(isPresented: false)
+//}

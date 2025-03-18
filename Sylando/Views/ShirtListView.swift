@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ShirtListView: View {
     @ObservedObject var shirtsViewModel: ShirtsViewModel
+    @State private var showShirtAddSheet: Bool = false
     var body: some View {
         NavigationStack {
             List {
@@ -17,10 +18,20 @@ struct ShirtListView: View {
                 }
             }
             .navigationTitle("T-Shirts")
+            .toolbar {
+                Button("", systemImage: "plus") {
+                    showShirtAddSheet.toggle()
+                }
+            }
+            .sheet(isPresented: $showShirtAddSheet) {
+                ShirtAddView(isPresented: $showShirtAddSheet)
+                    .presentationDragIndicator(.visible)
+                    .presentationDetents([.medium])
+            }
         }
     }
 }
 
-//#Preview {
-//    ShirtListView(shirtsViewModel: ShirtsViewModel())
-//}
+#Preview {
+    ShirtListView(shirtsViewModel: ShirtsViewModel())
+}

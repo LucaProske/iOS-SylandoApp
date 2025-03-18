@@ -16,4 +16,7 @@ class ShirtsViewModel: ObservableObject {
         .init(title: "Ralph Lauren", price: 119.99, size: "L"),
         .init(title: "North Face", price: 59.99, size: "XL")
     ]
+    func addShirt(_ shirt: Shirt) {
+        
+    }
 }
