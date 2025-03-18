@@ -8,11 +8,10 @@
 import SwiftUI
 
 struct NavigatorView: View {
-    @StateObject private var shirtsViewModel = ShirtsViewModel()
     var body: some View {
         TabView{
             Tab("T-Shirts", systemImage: "tshirt"){
-                ShirtListView(shirtsViewModel: shirtsViewModel)
+                ShirtListView()
             }
             Tab("Einkaufswagen", systemImage: "cart") {
                 CartView()
@@ -23,4 +22,6 @@ struct NavigatorView: View {
 
 #Preview {
     NavigatorView()
+        .environmentObject(ShirtsViewModel())
+        .environmentObject(CartViewModel())
 }

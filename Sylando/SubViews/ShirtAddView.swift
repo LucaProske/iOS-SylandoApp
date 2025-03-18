@@ -16,12 +16,14 @@ struct ShirtAddView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Button("Zitat generieren", systemImage: "quote.bubble"){
+                Section {
+                    Button("Zitat generieren", systemImage: "quote.bubble"){
+                    }
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.borderedProminent)
+                    .cornerRadius(8)
                 }
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .buttonStyle(.borderedProminent)
-                .cornerRadius(8)
                 TextField("Titel", text: $title)
                 TextField("Preis", value: $price , formatter: NumberFormatter())
                     .keyboardType(.decimalPad)
@@ -29,6 +31,9 @@ struct ShirtAddView: View {
                     ForEach(Size.allCases) { size in
                         Text(size.title).tag(size)
                     }
+                }
+                Button("Speichern"){
+                    
                 }
             }
             .navigationTitle("Neues T-Shirt")
@@ -40,6 +45,6 @@ struct ShirtAddView: View {
     }
 }
 
-//#Preview {
-//    ShirtAddView(isPresented: false)
-//}
+#Preview {
+    ShirtAddView(isPresented: .constant(false))
+}

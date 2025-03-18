@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CartView: View {
+    @EnvironmentObject var savedShirts: CartViewModel
     var body: some View {
         NavigationStack {
             List {

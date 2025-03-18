@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct ShirtListView: View {
-    @ObservedObject var shirtsViewModel: ShirtsViewModel
+    @EnvironmentObject var shirtsViewModel: ShirtsViewModel
+    @EnvironmentObject var savedShirts: CartViewModel
     @State private var showShirtAddSheet: Bool = false
     var body: some View {
         NavigationStack {
@@ -33,5 +34,5 @@ struct ShirtListView: View {
 }
 
 #Preview {
-    ShirtListView(shirtsViewModel: ShirtsViewModel())
+    ShirtListView()
 }
