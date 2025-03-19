@@ -19,4 +19,8 @@ class ShirtsViewModel: ObservableObject {
     func addShirt(_ shirt: Shirt) {
         shirts.append(shirt)
     }
+    func deleteShirt(_ shirt: Shirt) {
+        guard let index = shirts.firstIndex(where: { $0.id == shirt.id}) else {return}
+        shirts.remove(at: index)
+    }
 }
