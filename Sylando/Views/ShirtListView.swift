@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ShirtListView: View {
     @EnvironmentObject var shirtsViewModel: ShirtsViewModel
-    @EnvironmentObject var savedShirts: CartViewModel
+    @EnvironmentObject var cartViewModel: CartViewModel
     @State private var showShirtAddSheet: Bool = false
     
     var body: some View {

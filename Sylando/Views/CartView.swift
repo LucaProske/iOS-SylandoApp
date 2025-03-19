@@ -8,11 +8,21 @@
 import SwiftUI
 
 struct CartView: View {
-    @EnvironmentObject var savedShirts: CartViewModel
+    @EnvironmentObject var cartViewModel: CartViewModel
     var body: some View {
         NavigationStack {
-            List {
-                
+            List(cartViewModel.cartShirts) { cartShirt in
+                VStack(alignment: .leading) {
+                    Text(cartShirt.title)
+                        .font(.headline)
+                    Text("\(String(format: "%.2f", cartShirt.price)) €")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                    HStack {
+                        Spacer()
+                        Text(cartShirt.size.rawValue)
+                    }
+                }
             }
             NavigationLink(destination: UserInformation()){
                 Text("Bezahlen")
@@ -30,4 +40,6 @@ struct CartView: View {
 
 #Preview {
     CartView()
+        .environmentObject(CartViewModel())
+        .environmentObject(ShirtsViewModel())
 }

@@ -9,7 +9,7 @@ import Foundation
 
 @MainActor
 class CartViewModel: ObservableObject {
-    @Published var savedShirts: [Shirt] = [
+    @Published var cartShirts: [Shirt] = [
         .init(title: "Tommy Hilfiger", price: 69.99, size: .m),
         .init(title: "Nike", price: 49.99, size: .l),
         .init(title: "Adidas", price: 39.99, size: .s),
