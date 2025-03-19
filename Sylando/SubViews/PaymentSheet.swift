@@ -30,7 +30,6 @@ struct PaymentSheet: View {
                 .font(.headline)
             Spacer()
             Text("Gesamtbetrag: 100€")
-            
         }
         .formStyle(.columns)
         .presentationDragIndicator(.visible)

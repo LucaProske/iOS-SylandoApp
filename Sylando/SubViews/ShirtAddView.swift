@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ShirtAddView: View {
+    
     @State private var title: String = ""
     @State private var size: Size = .m
     @State private var price: Double = 0
@@ -18,11 +19,10 @@ struct ShirtAddView: View {
             Form {
                 Section {
                     Button("Zitat generieren", systemImage: "quote.bubble"){
+                        
                     }
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.blue)
                     .frame(maxWidth: .infinity)
-                    .buttonStyle(.borderedProminent)
-                    .cornerRadius(8)
                 }
                 TextField("Titel", text: $title)
                 TextField("Preis", value: $price , formatter: NumberFormatter())
@@ -32,19 +32,22 @@ struct ShirtAddView: View {
                         Text(size.title).tag(size)
                     }
                 }
-                Button("Speichern"){
-                    
+                Section{
+                    Button("Speichern"){
+                  
+                    }
                 }
             }
             .navigationTitle("Neues T-Shirt")
         }
     }
     private func addShirt() {
-        let newShirt = Shirt(title: title, price: price, size: size.rawValue)
+        let newShirt = Shirt(title: title, price: price, size: size)
         isPresented.toggle()
     }
 }
 
 #Preview {
     ShirtAddView(isPresented: .constant(false))
+        .environmentObject(ShirtsViewModel())
 }

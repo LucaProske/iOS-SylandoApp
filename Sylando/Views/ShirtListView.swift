@@ -11,12 +11,11 @@ struct ShirtListView: View {
     @EnvironmentObject var shirtsViewModel: ShirtsViewModel
     @EnvironmentObject var savedShirts: CartViewModel
     @State private var showShirtAddSheet: Bool = false
+    
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(shirtsViewModel.shirts) { shirt in
-                    Text(shirt.title)
-                }
+            List(shirtsViewModel.shirts) { shirt in
+                ShirtListRowView(shirt: shirt)
             }
             .navigationTitle("T-Shirts")
             .toolbar {
@@ -35,4 +34,6 @@ struct ShirtListView: View {
 
 #Preview {
     ShirtListView()
+        .environmentObject(ShirtsViewModel())
+        .environmentObject(CartViewModel())
 }

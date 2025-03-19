@@ -11,5 +11,5 @@ struct Shirt: Identifiable {
     let id = UUID()
     let title: String
     let price: Double
-    let size: String
+    let size: Size
 }
