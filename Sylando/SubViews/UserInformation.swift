@@ -16,6 +16,7 @@ struct UserInformation: View {
     @State private var userCardholder: String = ""
     @State var showPaymentSheet = false
     @State private var user: User?
+    @EnvironmentObject var cartViewModel: CartViewModel
     var body: some View {
         NavigationStack{
             Form {
@@ -40,6 +41,7 @@ struct UserInformation: View {
                 Button("Speichern & Bezahlen") {
                     user = User(name: userName, email: userEmail, adress: userAdress, city: userCity, cardHolder: userCardholder, cardNumber: userCardnummber)
                     showPaymentSheet.toggle()
+                    cartViewModel.cartShirts.removeAll()
                 }
                 .buttonStyle(.borderedProminent)
             }
@@ -54,4 +56,6 @@ struct UserInformation: View {
 
 #Preview {
     UserInformation()
+        .environmentObject(ShirtsViewModel())
+        .environmentObject(CartViewModel())
 }
