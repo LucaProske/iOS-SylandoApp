@@ -34,16 +34,14 @@ struct ShirtAddView: View {
                 }
                 Section{
                     Button("Speichern"){
-                  
+                        let newShirt = Shirt(title: title, price: price, size: size)
+                        shirtsViewModel.addShirt(newShirt)
+                        isPresented.toggle()
                     }
                 }
             }
             .navigationTitle("Neues T-Shirt")
         }
-    }
-    private func addShirt() {
-        let newShirt = Shirt(title: title, price: price, size: size)
-        isPresented.toggle()
     }
 }
 

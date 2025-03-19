@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ShirtListRowView: View {
     let shirt: Shirt
+    @ObservedObject var shirtsViewModel: ShirtsViewModel
     var body: some View {
             VStack(alignment: .leading) {
                 Text(shirt.title)
@@ -21,11 +22,16 @@ struct ShirtListRowView: View {
                     Text(shirt.size.rawValue)
                 }
             }
-//            .padding()
+            .swipeActions {
+                Button("Löschen", systemImage: "trash"){
+                    shirtsViewModel.deleteShirt(shirt)
+                }
+                .tint(.red)
+            }
     }
 }
 
 
 #Preview {
-    ShirtListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .l))
+    ShirtListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .l), shirtsViewModel: ShirtsViewModel())
 }
