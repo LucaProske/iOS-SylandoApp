@@ -15,53 +15,59 @@ struct ShirtAddView: View {
     @EnvironmentObject var shirtsViewModel: ShirtsViewModel
     @Binding var isPresented: Bool
     @State private var showShirt = false
+    @State private var shirtColor: Color = .blue
+    @State private var textColor: Color = .white
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    if showShirt {
-                        Button(action: {
+                    if let quote = shirtsViewModel.quote {
+                        ZStack {
+                            Image(systemName: "tshirt.fill")
+                                .font(.system(size: 200))
+                                .fontWeight(.ultraLight)
+                                .foregroundStyle(shirtColor)
                             
-                        }) {
-                            ZStack {
-                                Image("tshirt.fill")
-                                    .resizable()
-                                    .scaledToFit()
-                                    
-                                Text("Hallo")
-                                    .font(.title)
-                                    .padding()
-                            }
+                            Text(quote.text)
+                                .font(.caption)
+                                .fontWeight(.bold)
+                                .frame(width: 110)
+                                .foregroundStyle(textColor)
+                                .multilineTextAlignment(.center)
                         }
-                    }
-                        Button("Zitat generieren", systemImage: "quote.bubble"){
-                            showShirt.toggle()
-                        }
-                        .foregroundStyle(.blue)
                         .frame(maxWidth: .infinity)
+                        ColorPicker("T-Shirt Farbe ändern", selection: $shirtColor)
+                        ColorPicker("Text Farbe ändern", selection: $textColor)
                     }
-                    TextField("Titel", text: $title)
-                    TextField("Preis", value: $price , formatter: NumberFormatter())
-                        .keyboardType(.decimalPad)
-                    Picker("Größe", selection: $size){
-                        ForEach(Size.allCases) { size in
-                            Text(size.title).tag(size)
-                        }
+                    Button("Zitat generieren", systemImage: "quote.bubble"){
+                        shirtsViewModel.fetchQuote()
+                        showShirt.toggle()
                     }
-                    Section{
-                        Button("Speichern"){
-                            let newShirt = Shirt(title: title, price: price, size: size)
-                            shirtsViewModel.addShirt(newShirt)
-                            isPresented.toggle()
-                        }
+                    .foregroundStyle(.blue)
+                    .frame(maxWidth: .infinity)
+                }
+                TextField("Titel", text: $title)
+                TextField("Preis", value: $price , formatter: NumberFormatter())
+                    .keyboardType(.decimalPad)
+                Picker("Größe", selection: $size){
+                    ForEach(Size.allCases) { size in
+                        Text(size.title).tag(size)
                     }
                 }
-                .navigationTitle("Neues T-Shirt")
+                Section{
+                    Button("Speichern"){
+                        let newShirt = Shirt(title: title, price: price, size: size)
+                        shirtsViewModel.addShirt(newShirt)
+                        isPresented.toggle()
+                    }
+                }
             }
+            .navigationTitle("Neues T-Shirt")
         }
     }
-    
-    #Preview {
-        ShirtAddView(isPresented: .constant(false))
-            .environmentObject(ShirtsViewModel())
-    }
+}
+
+#Preview {
+    ShirtAddView(isPresented: .constant(false))
+        .environmentObject(ShirtsViewModel())
+}
