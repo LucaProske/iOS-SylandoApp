@@ -23,4 +23,15 @@ class CartViewModel: ObservableObject {
     func cartShirtsRemoveAll() {
         cartShirts.removeAll()
     }
+    func addShirtTocart(_ shirt: Shirt) {
+        cartShirts.append(shirt)
+    }
+    func totalPrice() -> Double {
+        var totalPrice = 0.0
+        for shirt in cartShirts {
+            totalPrice += shirt.price
+        }
+        return totalPrice
+    }
+    
 }

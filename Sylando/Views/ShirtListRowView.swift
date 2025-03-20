@@ -9,7 +9,8 @@ import SwiftUI
 
 struct ShirtListRowView: View {
     let shirt: Shirt
-    @ObservedObject var shirtsViewModel: ShirtsViewModel
+    @EnvironmentObject var shirtsViewModel: ShirtsViewModel
+    @EnvironmentObject var cartViewModel: CartViewModel
     var body: some View {
             VStack(alignment: .leading) {
                 Text(shirt.title)
@@ -28,10 +29,16 @@ struct ShirtListRowView: View {
                 }
                 .tint(.red)
             }
+            .swipeActions {
+                Button("Zum Warenkorb", systemImage: "cart.fill") {
+                    cartViewModel.addShirtTocart(shirt)
+                }
+                .tint(.blue)
+            }
     }
 }
 
 
 #Preview {
-    ShirtListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .l), shirtsViewModel: ShirtsViewModel())
+    ShirtListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .l))
 }

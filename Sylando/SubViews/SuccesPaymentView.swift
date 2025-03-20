@@ -40,7 +40,7 @@ struct SuccesPaymentView: View {
                             .font(.callout)
                     }
                 }
-                Text("Gesamtbetrag: 100€")
+                Text("Gesamtbetrag: \(cartViewModel.totalPrice(), specifier: "%.2f") €")
                     .font(.headline)
             }
             Button("Zurück zum Shop"){

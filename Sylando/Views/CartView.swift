@@ -12,17 +12,7 @@ struct CartView: View {
     var body: some View {
         NavigationStack {
             List(cartViewModel.cartShirts) { cartShirt in
-                VStack(alignment: .leading) {
-                    Text(cartShirt.title)
-                        .font(.headline)
-                    Text("\(String(format: "%.2f", cartShirt.price)) €")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                    HStack {
-                        Spacer()
-                        Text(cartShirt.size.rawValue)
-                    }
-                }
+                CartListRowView(shirt: cartShirt)
             }
             NavigationLink(destination: UserInformation()){
                 Text("Bezahlen")

@@ -11,10 +11,14 @@ struct NavigatorView: View {
     var body: some View {
         TabView{
             Tab("T-Shirts", systemImage: "tshirt"){
-                ShirtListView()
+                NavigationStack {
+                    ShirtListView()
+                }
             }
             Tab("Einkaufswagen", systemImage: "cart") {
-                CartView()
+                NavigationStack {
+                    CartView()
+                }
             }
         }
     }

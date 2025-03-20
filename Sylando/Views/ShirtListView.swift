@@ -15,7 +15,7 @@ struct ShirtListView: View {
     var body: some View {
         NavigationStack {
             List(shirtsViewModel.shirts) { shirt in
-                ShirtListRowView(shirt: shirt, shirtsViewModel: shirtsViewModel)
+                ShirtListRowView(shirt: shirt)
             }
             .navigationTitle("T-Shirts")
             .toolbar {
@@ -26,7 +26,7 @@ struct ShirtListView: View {
             .sheet(isPresented: $showShirtAddSheet) {
                 ShirtAddView(isPresented: $showShirtAddSheet)
                     .presentationDragIndicator(.visible)
-                    .presentationDetents([.medium])
+                    .presentationDetents([.large])
             }
         }
     }

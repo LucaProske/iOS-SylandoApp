@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CartListRowView: View {
     let shirt: Shirt
-    @ObservedObject var cartViewModel: CartViewModel
+    @EnvironmentObject var cartViewModel: CartViewModel
     var body: some View {
         VStack(alignment: .leading) {
             Text(shirt.title)
@@ -26,10 +26,13 @@ struct CartListRowView: View {
             Button("Löschen", systemImage: "trash"){
                 cartViewModel.removeShirtInCart(shirt)
             }
+            .tint(.red)
         }
     }
 }
 
 #Preview {
-    CartListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .m), cartViewModel: CartViewModel())
+    CartListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .m))
+        .environmentObject(CartViewModel())
+        .environmentObject(ShirtsViewModel())
 }
