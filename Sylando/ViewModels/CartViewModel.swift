@@ -15,4 +15,12 @@ class CartViewModel: ObservableObject {
         .init(title: "Adidas", price: 39.99, size: .s),
         .init(title: "Ralph Lauren", price: 119.99, size: .xl)
     ]
+    func removeShirtInCart(_ shirt: Shirt) {
+        if let index = cartShirts.firstIndex(where: {$0.id == shirt.id}) {
+            cartShirts.remove(at: index)
+        }
+    }
+    func cartShirtsRemoveAll() {
+        cartShirts.removeAll()
+    }
 }
