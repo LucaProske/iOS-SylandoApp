@@ -13,22 +13,24 @@ struct ShirtListView: View {
     @State private var showShirtAddSheet: Bool = false
     
     var body: some View {
-        NavigationStack {
-            List(shirtsViewModel.shirts) { shirt in
-                ShirtListRowView(shirt: shirt)
-            }
-            .navigationTitle("T-Shirts")
-            .toolbar {
-                Button("", systemImage: "plus") {
-                    showShirtAddSheet.toggle()
+            NavigationStack {
+                List(shirtsViewModel.shirts) { shirt in
+                    ShirtListRowView(shirt: shirt)
+                }
+                .scrollContentBackground(.hidden)
+                .listStyle(.grouped)
+                .navigationTitle("T-Shirts")
+                .toolbar {
+                    Button("", systemImage: "plus") {
+                        showShirtAddSheet.toggle()
+                    }
+                }
+                .sheet(isPresented: $showShirtAddSheet) {
+                    ShirtAddView(isPresented: $showShirtAddSheet)
+                        .presentationDragIndicator(.visible)
+                        .presentationDetents([.large])
                 }
             }
-            .sheet(isPresented: $showShirtAddSheet) {
-                ShirtAddView(isPresented: $showShirtAddSheet)
-                    .presentationDragIndicator(.visible)
-                    .presentationDetents([.large])
-            }
-        }
     }
 }
 

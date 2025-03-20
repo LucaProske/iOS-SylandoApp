@@ -9,21 +9,34 @@ import SwiftUI
 
 struct CartView: View {
     @EnvironmentObject var cartViewModel: CartViewModel
+    @State private var showUserInfo = false
     var body: some View {
         NavigationStack {
-            List(cartViewModel.cartShirts) { cartShirt in
-                CartListRowView(shirt: cartShirt)
+                List {
+                        ForEach(cartViewModel.cartShirts) { cartShirt in
+                            NavigationLink(destination: DesignFromShirt()){
+                                CartListRowView(shirt: cartShirt)
+                            }
+                        }
+                }
+                .scrollContentBackground(.hidden)
+                .listStyle(.grouped)
+            VStack {
+                Button(action: {
+                    showUserInfo.toggle()
+                }){
+                    Text("Bezahlen")
+                        .tint(.white)
+                        .font(.headline)
+                }
+                .buttonStyle(.borderedProminent)
             }
-            NavigationLink(destination: UserInformation()){
-                Text("Bezahlen")
-                    .tint(.white)
-                    .font(.headline)
-                    .background{
-                        RoundedRectangle(cornerRadius: 15.0)
-                            .frame(width: 100, height: 40)
-                    }
+            Spacer()
+                .frame(height: 100)
+            .navigationTitle("Warenkorb")
+            .navigationDestination(isPresented: $showUserInfo){
+                UserInformation()
             }
-            .padding()
         }
     }
 }

@@ -16,10 +16,6 @@ struct SuccesPaymentView: View {
     var body: some View {
         NavigationStack {
             Form{
-                HStack{
-                    Text("Vielen Dank für ihren Einkauf!")
-                        .font(.title)
-                }
                 Section(header: Text("Persönliche Informationen").font(.headline)) {
                     
                     Text("Name: \(user.name)")
@@ -43,6 +39,8 @@ struct SuccesPaymentView: View {
                 Text("Gesamtbetrag: \(cartViewModel.totalPrice(), specifier: "%.2f") €")
                     .font(.headline)
             }
+            .navigationTitle("Übersicht")
+            .scrollContentBackground(.hidden)
             Button("Zurück zum Shop"){
                 cartViewModel.cartShirtsRemoveAll()
                 showThanksAlert.toggle()

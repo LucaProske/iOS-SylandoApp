@@ -43,7 +43,8 @@ struct ShirtAddView: View {
                         shirtsViewModel.fetchQuote()
                         showShirt.toggle()
                     }
-                    .foregroundStyle(.blue)
+                    .buttonStyle(.borderedProminent)
+                    .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                 }
                 TextField("Titel", text: $title)
@@ -60,8 +61,11 @@ struct ShirtAddView: View {
                         shirtsViewModel.addShirt(newShirt)
                         isPresented.toggle()
                     }
+                    .buttonStyle(.borderedProminent)
+                    .frame(maxWidth: .infinity)
                 }
             }
+            .scrollContentBackground(.hidden)
             .navigationTitle("Neues T-Shirt")
         }
     }
