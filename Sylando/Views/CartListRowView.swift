@@ -32,7 +32,7 @@ struct CartListRowView: View {
 }
 
 #Preview {
-    CartListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .m))
+    CartListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .m, textColor: .blue, shirtColor: .white, quotes: .none))
         .environmentObject(CartViewModel())
         .environmentObject(ShirtsViewModel())
 }

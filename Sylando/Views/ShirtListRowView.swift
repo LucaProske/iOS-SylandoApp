@@ -40,5 +40,5 @@ struct ShirtListRowView: View {
 
 
 #Preview {
-    ShirtListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .l))
+    ShirtListRowView(shirt: Shirt(title: "Adidas", price: 39.99, size: .l, textColor: .blue, shirtColor: .white, quotes: .none))
 }

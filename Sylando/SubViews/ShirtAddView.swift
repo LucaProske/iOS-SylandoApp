@@ -6,15 +6,15 @@
 //
 
 import SwiftUI
-
+import SwiftUI
 struct ShirtAddView: View {
     
     @State private var title: String = ""
     @State private var size: Size = .m
     @State private var price: Double = 0
+    @State private var newQuote: String = ""
     @EnvironmentObject var shirtsViewModel: ShirtsViewModel
     @Binding var isPresented: Bool
-    @State private var showShirt = false
     @State private var shirtColor: Color = .blue
     @State private var textColor: Color = .white
     var body: some View {
@@ -41,7 +41,7 @@ struct ShirtAddView: View {
                     }
                     Button("Zitat generieren", systemImage: "quote.bubble"){
                         shirtsViewModel.fetchQuote()
-                        showShirt.toggle()
+                        
                     }
                     .buttonStyle(.borderedProminent)
                     .foregroundStyle(.white)
@@ -57,7 +57,7 @@ struct ShirtAddView: View {
                 }
                 Section{
                     Button("Speichern"){
-                        let newShirt = Shirt(title: title, price: price, size: size)
+                        let newShirt = Shirt(title: title, price: price, size: size, textColor: textColor, shirtColor: shirtColor,quotes: shirtsViewModel.saveQuote ?? .none)
                         shirtsViewModel.addShirt(newShirt)
                         isPresented.toggle()
                     }

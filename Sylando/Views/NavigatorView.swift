@@ -19,11 +19,6 @@ struct NavigatorView: View {
                 NavigationStack {
                     CartView()
                 }
-                .background (
-                    Image("background")
-                        .resizable()
-                        .edgesIgnoringSafeArea(.all)
-                )
             }
         }
     }

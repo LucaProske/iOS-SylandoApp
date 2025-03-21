@@ -14,7 +14,7 @@ struct CartView: View {
         NavigationStack {
                 List {
                         ForEach(cartViewModel.cartShirts) { cartShirt in
-                            NavigationLink(destination: DesignFromShirt()){
+                            NavigationLink(destination: DesignFromShirt(shirt: cartShirt)){
                                 CartListRowView(shirt: cartShirt)
                             }
                         }

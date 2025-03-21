@@ -9,12 +9,7 @@ import Foundation
 
 @MainActor
 class CartViewModel: ObservableObject {
-    @Published var cartShirts: [Shirt] = [
-        .init(title: "Tommy Hilfiger", price: 69.99, size: .m),
-        .init(title: "Nike", price: 49.99, size: .l),
-        .init(title: "Adidas", price: 39.99, size: .s),
-        .init(title: "Ralph Lauren", price: 119.99, size: .xl)
-    ]
+    @Published var cartShirts: [Shirt] = []
     func removeShirtInCart(_ shirt: Shirt) {
         if let index = cartShirts.firstIndex(where: {$0.id == shirt.id}) {
             cartShirts.remove(at: index)

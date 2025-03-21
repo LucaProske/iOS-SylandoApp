@@ -8,23 +8,23 @@
 import SwiftUI
 
 struct DesignFromShirt: View {
-    @EnvironmentObject var shirtsViewModel: ShirtsViewModel
-//    @Binding var shirtColor: Color
-//    @Binding var textColor: Color
+    @EnvironmentObject var cartViewModel: CartViewModel
+    @EnvironmentObject var shirtViewModel: ShirtsViewModel
+    let shirt: Shirt
     var body: some View {
         ZStack {
                 ZStack {
                     Image(systemName: "tshirt.fill")
                         .font(.system(size: 200))
                         .fontWeight(.ultraLight)
-//                        .foregroundStyle(shirtColor)
-                    if let quote = shirtsViewModel.quote {
-                        Text(quote.text)
+                        .foregroundStyle(shirt.shirtColor)
+                    if case let .quote(quote) = shirt.quotes {
+                        Text(quote)
                             .font(.caption)
                             .fontWeight(.bold)
                             .frame(width: 110)
                             .multilineTextAlignment(.center)
-//                            .foregroundStyle(textColor)
+                            .foregroundStyle(shirt.textColor)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -33,6 +33,7 @@ struct DesignFromShirt: View {
 }
 
 #Preview {
-    DesignFromShirt()
+    DesignFromShirt(shirt: Shirt(title: "", price: 39.99, size: .l, textColor: .white, shirtColor: .black, quotes: .none))
         .environmentObject(ShirtsViewModel())
+        .environmentObject(CartViewModel())
 }

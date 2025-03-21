@@ -17,7 +17,6 @@ struct SuccesPaymentView: View {
         NavigationStack {
             Form{
                 Section(header: Text("Persönliche Informationen").font(.headline)) {
-                    
                     Text("Name: \(user.name)")
                         .font(.callout)
                     Text("Email: \(user.email)")
